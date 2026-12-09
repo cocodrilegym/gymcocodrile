@@ -1,0 +1,267 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * GYM BATTLE — design system
+ * Dark "liquid glass" aesthetic: near-black depth, translucent surfaces,
+ * electric lime for YOU, hot amber for your GYM BRO.
+ * All colors are oklch semantic tokens. Never hardcode colors in components.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 3px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 6px);
+  --radius-2xl: calc(var(--radius) + 12px);
+  --radius-3xl: calc(var(--radius) + 20px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-rival: var(--rival);
+  --color-rival-foreground: var(--rival-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-glass: var(--glass);
+  --color-glass-strong: var(--glass-strong);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --radius: 1.15rem;
+
+  --background: oklch(0.16 0.018 265);
+  --foreground: oklch(0.97 0.005 250);
+
+  --card: oklch(0.22 0.02 265 / 55%);
+  --card-foreground: oklch(0.97 0.005 250);
+  --popover: oklch(0.19 0.02 265 / 95%);
+  --popover-foreground: oklch(0.97 0.005 250);
+
+  --primary: oklch(0.87 0.21 135);
+  --primary-foreground: oklch(0.19 0.05 140);
+
+  --secondary: oklch(0.3 0.022 265 / 70%);
+  --secondary-foreground: oklch(0.97 0.005 250);
+
+  --muted: oklch(0.28 0.02 265 / 60%);
+  --muted-foreground: oklch(0.72 0.02 260);
+
+  --accent: oklch(0.78 0.16 200);
+  --accent-foreground: oklch(0.18 0.04 220);
+
+  --rival: oklch(0.78 0.19 55);
+  --rival-foreground: oklch(0.2 0.05 50);
+
+  --success: oklch(0.82 0.2 145);
+  --warning: oklch(0.83 0.17 80);
+
+  --destructive: oklch(0.66 0.22 22);
+  --destructive-foreground: oklch(0.98 0.005 250);
+
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 10%);
+  --ring: oklch(0.87 0.21 135 / 60%);
+
+  --glass: oklch(0.28 0.02 265 / 42%);
+  --glass-strong: oklch(0.32 0.024 265 / 68%);
+
+  --chart-1: oklch(0.87 0.21 135);
+  --chart-2: oklch(0.78 0.19 55);
+  --chart-3: oklch(0.78 0.16 200);
+  --chart-4: oklch(0.83 0.17 80);
+  --chart-5: oklch(0.7 0.18 320);
+
+  --shadow-glass: 0 24px 60px -20px oklch(0 0 0 / 70%);
+  --glow-primary: 0 0 44px -6px oklch(0.87 0.21 135 / 45%);
+  --glow-rival: 0 0 44px -6px oklch(0.78 0.19 55 / 45%);
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    color-scheme: dark;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    overscroll-behavior-y: none;
+    background-image:
+      radial-gradient(70% 45% at 12% -6%, oklch(0.87 0.21 135 / 16%), transparent 62%),
+      radial-gradient(60% 45% at 96% 4%, oklch(0.78 0.19 55 / 14%), transparent 60%),
+      radial-gradient(80% 55% at 50% 108%, oklch(0.78 0.16 200 / 12%), transparent 62%);
+    background-attachment: fixed;
+    min-height: 100dvh;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+@utility glass {
+  background-color: var(--glass);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-glass);
+}
+
+@utility glass-strong {
+  background-color: var(--glass-strong);
+  backdrop-filter: blur(30px) saturate(180%);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  border: 1px solid oklch(1 0 0 / 16%);
+  box-shadow: var(--shadow-glass);
+}
+
+@utility sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+@utility numeric {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+}
+
+@utility glow-primary {
+  box-shadow: var(--glow-primary);
+}
+
+@utility glow-rival {
+  box-shadow: var(--glow-rival);
+}
+
+@utility safe-bottom {
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 0.5rem);
+}
+
+@utility safe-top {
+  padding-top: calc(env(safe-area-inset-top, 0px) + 0.5rem);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pr-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.7) rotate(-6deg);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1.06) rotate(1.5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 oklch(0.87 0.21 135 / 40%);
+  }
+  70% {
+    box-shadow: 0 0 0 18px oklch(0.87 0.21 135 / 0%);
+  }
+  100% {
+    box-shadow: 0 0 0 0 oklch(0.87 0.21 135 / 0%);
+  }
+}
+
+@utility animate-rise {
+  animation: rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@utility animate-pr {
+  animation: pr-pop 0.65s cubic-bezier(0.22, 1.4, 0.36, 1) both;
+}
+
+@utility animate-pulse-ring {
+  animation: pulse-ring 2s ease-out infinite;
+}
+
+@utility shimmer-text {
+  background: linear-gradient(
+    100deg,
+    var(--foreground) 30%,
+    var(--primary) 50%,
+    var(--foreground) 70%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 2.2s linear infinite;
+}
+
+/* Hide scrollbars on horizontal chip rows */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

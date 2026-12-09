@@ -1,0 +1,1 @@
+ALTER POLICY nt_insert ON public.notifications TO authenticated WITH CHECK ((SELECT auth.uid()) = user_id);

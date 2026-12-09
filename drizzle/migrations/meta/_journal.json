@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796841208062,
+      "tag": "0000_grant_execute_are_friends",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796841293122,
+      "tag": "0001_add_invite_by_email",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796841697417,
+      "tag": "0002_restrict_notification_inserts_to_owner",
+      "breakpoints": true
+    }
+  ]
+}
