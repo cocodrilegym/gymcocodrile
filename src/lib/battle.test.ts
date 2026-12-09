@@ -37,15 +37,18 @@ describe("battleScore", () => {
     const lines: BattleLine[] = [
       { exercise: "A", winner: "you", you: { weight: 100, reps: 5 }, bro: { weight: 90, reps: 5 } },
       { exercise: "B", winner: "bro", you: { weight: 60, reps: 8 }, bro: { weight: 70, reps: 6 } },
-      { exercise: "C", winner: "tie", you: { weight: 50, reps: 10 }, bro: { weight: 50, reps: 10 } },
+      {
+        exercise: "C",
+        winner: "tie",
+        you: { weight: 50, reps: 10 },
+        bro: { weight: 50, reps: 10 },
+      },
     ];
     expect(battleScore(lines)).toEqual({ you: 4, bro: 4 });
   });
 
   it("ignora líneas sin ambos lados", () => {
-    const lines: BattleLine[] = [
-      { exercise: "A", winner: "you", you: null, bro: null },
-    ];
+    const lines: BattleLine[] = [{ exercise: "A", winner: "you", you: null, bro: null }];
     expect(battleScore(lines)).toEqual({ you: 0, bro: 0 });
   });
 });

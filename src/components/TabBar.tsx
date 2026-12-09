@@ -1,9 +1,10 @@
 import { Link } from "@tanstack/react-router";
-import { Dumbbell, Home, Swords, TrendingUp, User } from "lucide-react";
+import { Dumbbell, Home, Swords, TrendingUp, User, Flame } from "lucide-react";
 
 const TABS = [
   { to: "/inicio", label: "Inicio", icon: Home },
   { to: "/entrenar", label: "Entrenar", icon: Dumbbell },
+  { to: "/nutricion", label: "Nutrición", icon: Flame },
   { to: "/batalla", label: "Batalla", icon: Swords },
   { to: "/progreso", label: "Progreso", icon: TrendingUp },
   { to: "/perfil", label: "Perfil", icon: User },

@@ -8,6 +8,8 @@ import { battleScore, buildBattle, type PrRow } from "@/lib/battle";
 import { getGymBro, getProfile, getRecords, getRoutines, getWorkouts } from "@/lib/data";
 import { fmtVolume, levelFor, relativeDay, startOfWeek } from "@/lib/gym";
 import { useLiveSession } from "@/lib/session";
+import { getDailyTotals, getNutritionGoals } from "@/lib/nutrition";
+import { Droplets } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/inicio")({
   head: () => ({
@@ -64,6 +66,30 @@ function HomePage() {
 
   const profile = data?.profile;
   const level = levelFor(profile?.xp ?? 0);
+
+  const { data: sessionUser } = useQuery({
+    queryKey: ["session-user"],
+    queryFn: async () => {
+      const { data } = await supabase.auth.getUser();
+      return data.user;
+    },
+  });
+
+  const userId = sessionUser?.id;
+  const today = new Date().toISOString().slice(0, 10);
+
+  const { data: nutrition, isLoading: nutritionLoading } = useQuery({
+    queryKey: ["home-nutrition", userId, today],
+    queryFn: async () => {
+      if (!userId) return null;
+      const [goals, totals] = await Promise.all([
+        getNutritionGoals(userId),
+        getDailyTotals(userId, today),
+      ]);
+      return { goals, totals };
+    },
+    enabled: !!userId,
+  });
   const weekVolume = (data?.weekWorkouts ?? []).reduce(
     (t, w) => t + Number(w.total_volume ?? 0),
     0,
@@ -141,6 +167,58 @@ function HomePage() {
         <StatTile label="Volumen semanal" value={fmtVolume(weekVolume)} tone="accent" />
         <StatTile label="XP total" value={profile?.xp ?? 0} tone="primary" hint={level.name} />
       </div>
+
+      {nutrition && !nutritionLoading ? (
+        <section className="mt-6">
+          <SectionTitle
+            action={
+              <Button
+                size="sm"
+                variant="secondary"
+                onClick={() => {
+                  window.location.href = "/nutricion";
+                }}
+              >
+                Ver diario
+              </Button>
+            }
+          >
+            Nutrición hoy
+          </SectionTitle>
+          <GlassCard className="p-4">
+            <div className="grid grid-cols-2 gap-3">
+              <StatTile
+                label="Kcal"
+                value={Math.round(nutrition.totals.kcal)}
+                unit="kcal"
+                tone="primary"
+                hint={`${Math.round((nutrition.totals.kcal / nutrition.goals!.target_kcal) * 100)}% de la meta`}
+              />
+              <StatTile
+                label="Agua"
+                value={Math.round(nutrition.totals.water_ml)}
+                unit="ml"
+                tone="accent"
+                hint={`${Math.round((nutrition.totals.water_ml / nutrition.goals!.target_water_ml) * 100)}% de la meta`}
+              />
+            </div>
+            <div className="mt-3 grid grid-cols-2 gap-3">
+              <StatTile
+                label="Proteína"
+                value={Math.round(nutrition.totals.protein_g)}
+                unit="g"
+                hint={`${Math.round((nutrition.totals.protein_g / nutrition.goals!.target_protein_g) * 100)}%`}
+              />
+              <StatTile
+                label="Carbos / Grasas"
+                value={`${Math.round(nutrition.totals.carbs_g)} / ${Math.round(nutrition.totals.fat_g)}`}
+                unit="g"
+                hint="C / G"
+              />
+            </div>
+          </GlassCard>
+        </section>
+      ) : null}
 
       <GlassCard className="mt-3 p-4">
         <div className="mb-2 flex items-center justify-between text-xs">
