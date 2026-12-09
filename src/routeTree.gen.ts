@@ -15,6 +15,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthenticatedBatallaRouteImport } from './routes/_authenticated/batalla'
 import { Route as AuthenticatedCoachRouteImport } from './routes/_authenticated/coach'
 import { Route as AuthenticatedEntrenarRouteImport } from './routes/_authenticated/entrenar'
+import { Route as AuthenticatedFisicoRouteImport } from './routes/_authenticated/fisico'
 import { Route as AuthenticatedInicioRouteImport } from './routes/_authenticated/inicio'
 import { Route as AuthenticatedNutricionRouteImport } from './routes/_authenticated/nutricion'
 import { Route as AuthenticatedPerfilRouteImport } from './routes/_authenticated/perfil'
@@ -50,6 +51,11 @@ const AuthenticatedEntrenarRoute = AuthenticatedEntrenarRouteImport.update({
   path: '/entrenar',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedFisicoRoute = AuthenticatedFisicoRouteImport.update({
+  id: '/fisico',
+  path: '/fisico',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedInicioRoute = AuthenticatedInicioRouteImport.update({
   id: '/inicio',
   path: '/inicio',
@@ -82,6 +88,7 @@ export interface FileRoutesByFullPath {
   '/batalla': typeof AuthenticatedBatallaRoute
   '/coach': typeof AuthenticatedCoachRoute
   '/entrenar': typeof AuthenticatedEntrenarRoute
+  '/fisico': typeof AuthenticatedFisicoRoute
   '/inicio': typeof AuthenticatedInicioRoute
   '/nutricion': typeof AuthenticatedNutricionRoute
   '/perfil': typeof AuthenticatedPerfilRoute
@@ -94,6 +101,7 @@ export interface FileRoutesByTo {
   '/batalla': typeof AuthenticatedBatallaRoute
   '/coach': typeof AuthenticatedCoachRoute
   '/entrenar': typeof AuthenticatedEntrenarRoute
+  '/fisico': typeof AuthenticatedFisicoRoute
   '/inicio': typeof AuthenticatedInicioRoute
   '/nutricion': typeof AuthenticatedNutricionRoute
   '/perfil': typeof AuthenticatedPerfilRoute
@@ -108,6 +116,7 @@ export interface FileRoutesById {
   '/_authenticated/batalla': typeof AuthenticatedBatallaRoute
   '/_authenticated/coach': typeof AuthenticatedCoachRoute
   '/_authenticated/entrenar': typeof AuthenticatedEntrenarRoute
+  '/_authenticated/fisico': typeof AuthenticatedFisicoRoute
   '/_authenticated/inicio': typeof AuthenticatedInicioRoute
   '/_authenticated/nutricion': typeof AuthenticatedNutricionRoute
   '/_authenticated/perfil': typeof AuthenticatedPerfilRoute
@@ -122,6 +131,7 @@ export interface FileRouteTypes {
     | '/batalla'
     | '/coach'
     | '/entrenar'
+    | '/fisico'
     | '/inicio'
     | '/nutricion'
     | '/perfil'
@@ -134,6 +144,7 @@ export interface FileRouteTypes {
     | '/batalla'
     | '/coach'
     | '/entrenar'
+    | '/fisico'
     | '/inicio'
     | '/nutricion'
     | '/perfil'
@@ -147,6 +158,7 @@ export interface FileRouteTypes {
     | '/_authenticated/batalla'
     | '/_authenticated/coach'
     | '/_authenticated/entrenar'
+    | '/_authenticated/fisico'
     | '/_authenticated/inicio'
     | '/_authenticated/nutricion'
     | '/_authenticated/perfil'
@@ -204,6 +216,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedEntrenarRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/fisico': {
+      id: '/_authenticated/fisico'
+      path: '/fisico'
+      fullPath: '/fisico'
+      preLoaderRoute: typeof AuthenticatedFisicoRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/inicio': {
       id: '/_authenticated/inicio'
       path: '/inicio'
@@ -246,6 +265,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedBatallaRoute: typeof AuthenticatedBatallaRoute
   AuthenticatedCoachRoute: typeof AuthenticatedCoachRoute
   AuthenticatedEntrenarRoute: typeof AuthenticatedEntrenarRoute
+  AuthenticatedFisicoRoute: typeof AuthenticatedFisicoRoute
   AuthenticatedInicioRoute: typeof AuthenticatedInicioRoute
   AuthenticatedNutricionRoute: typeof AuthenticatedNutricionRoute
   AuthenticatedPerfilRoute: typeof AuthenticatedPerfilRoute
@@ -257,6 +277,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedBatallaRoute: AuthenticatedBatallaRoute,
   AuthenticatedCoachRoute: AuthenticatedCoachRoute,
   AuthenticatedEntrenarRoute: AuthenticatedEntrenarRoute,
+  AuthenticatedFisicoRoute: AuthenticatedFisicoRoute,
   AuthenticatedInicioRoute: AuthenticatedInicioRoute,
   AuthenticatedNutricionRoute: AuthenticatedNutricionRoute,
   AuthenticatedPerfilRoute: AuthenticatedPerfilRoute,
