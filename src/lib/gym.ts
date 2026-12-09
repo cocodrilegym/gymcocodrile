@@ -115,7 +115,8 @@ export function isoDate(d: Date) {
   return d.toISOString().slice(0, 10);
 }
 
-export function relativeDay(iso: string) {
+export function relativeDay(iso: string | null | undefined) {
+  if (!iso) return "";
   const d = new Date(iso);
   const today = new Date();
   const diff = Math.floor(
