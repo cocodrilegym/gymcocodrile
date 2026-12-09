@@ -24,7 +24,10 @@ export const generateRoutine = createServerFn({ method: "POST" })
     const [{ data: profile }, { data: records }, { data: sets }, { data: exercises }] =
       await Promise.all([
         supabase.from("profiles").select("*").eq("id", userId).maybeSingle(),
-        supabase.from("personal_records").select("exercise_name, weight, reps").eq("user_id", userId),
+        supabase
+          .from("personal_records")
+          .select("exercise_name, weight, reps")
+          .eq("user_id", userId),
         supabase
           .from("workout_sets")
           .select("exercise_name, muscle, weight, reps, rir")
@@ -40,13 +43,16 @@ export const generateRoutine = createServerFn({ method: "POST" })
       `Días por semana: ${data.days}. Duración por sesión: ${data.minutes} minutos. Enfoque: ${data.focus}.`,
       `Material disponible: ${(profile?.equipment ?? ["Gimnasio completo"]).join(", ")}.`,
       `Evitar: ${(profile?.avoid_exercises ?? []).join(", ") || "nada"}.`,
-      `Récords actuales: ${(records ?? [])
-        .map((r) => `${r.exercise_name} ${r.weight}kg×${r.reps}`)
-        .join("; ") || "sin datos"}.`,
-      `Últimas series registradas: ${(sets ?? [])
-        .slice(0, 40)
-        .map((s) => `${s.exercise_name} ${s.weight}×${s.reps} RIR${s.rir ?? "-"}`)
-        .join("; ") || "sin datos"}.`,
+      `Récords actuales: ${
+        (records ?? []).map((r) => `${r.exercise_name} ${r.weight}kg×${r.reps}`).join("; ") ||
+        "sin datos"
+      }.`,
+      `Últimas series registradas: ${
+        (sets ?? [])
+          .slice(0, 40)
+          .map((s) => `${s.exercise_name} ${s.weight}×${s.reps} RIR${s.rir ?? "-"}`)
+          .join("; ") || "sin datos"
+      }.`,
       `Usa exclusivamente ejercicios de esta lista: ${(exercises ?? [])
         .map((e) => e.name)
         .join(", ")}.`,
@@ -87,7 +93,13 @@ export const generateRoutine = createServerFn({ method: "POST" })
                         rest_seconds: { type: "number" },
                         reason: { type: "string" },
                       },
-                      required: ["exercise_name", "target_sets", "target_reps", "rest_seconds", "reason"],
+                      required: [
+                        "exercise_name",
+                        "target_sets",
+                        "target_reps",
+                        "rest_seconds",
+                        "reason",
+                      ],
                       additionalProperties: false,
                     },
                   },

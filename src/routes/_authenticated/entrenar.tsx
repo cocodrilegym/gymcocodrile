@@ -3,6 +3,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Dumbbell, Plus, Sparkles, Trash2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
 import { EmptyState, GlassCard, SectionTitle } from "@/components/glass";
 import { ExercisePicker, type PickedExercise } from "@/components/ExercisePicker";
 import { Button } from "@/components/ui/button";
@@ -10,6 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { getRoutines } from "@/lib/data";
 import { newId } from "@/lib/offline";
+import { routineSchema } from "@/lib/validations";
 import { makeSet, useLiveSession, type LiveExercise } from "@/lib/session";
 
 export const Route = createFileRoute("/_authenticated/entrenar")({
@@ -55,7 +57,10 @@ function TrainPage() {
   });
 
   function start(exercises: LiveExercise[], sessionName: string, routineId: string | null) {
-    if (session && !window.confirm("Ya tienes un entrenamiento en curso. ¿Descartarlo y empezar otro?"))
+    if (
+      session &&
+      !window.confirm("Ya tienes un entrenamiento en curso. ¿Descartarlo y empezar otro?")
+    )
       return;
     setSession({
       id: newId(),
@@ -98,18 +103,34 @@ function TrainPage() {
   async function saveRoutine() {
     const { data: auth } = await supabase.auth.getUser();
     const userId = auth.user!.id;
-    const routineId = newId();
     const title = name.trim() || "Nueva rutina";
-    await supabase.from("routines").insert({ id: routineId, user_id: userId, name: title, source: "manual" });
-    await supabase.from("routine_exercises").insert(
-      draft.map((d, i) => ({
-        routine_id: routineId,
-        exercise_id: d.id,
+    const parsed = routineSchema.safeParse({
+      name: title,
+      exercises: draft.map((d) => ({
+        exercise_id: d.id ?? null,
         exercise_name: d.name,
-        user_id: userId,
         target_sets: 4,
         target_reps: "8-12",
         rest_seconds: 120,
+      })),
+    });
+    if (!parsed.success) {
+      toast.error("Revisa los datos de la rutina");
+      return;
+    }
+    const routineId = newId();
+    await supabase
+      .from("routines")
+      .insert({ id: routineId, user_id: userId, name: title, source: "manual" });
+    await supabase.from("routine_exercises").insert(
+      parsed.data.exercises.map((d, i) => ({
+        routine_id: routineId,
+        exercise_id: d.exercise_id ?? null,
+        exercise_name: d.exercise_name,
+        user_id: userId,
+        target_sets: d.target_sets,
+        target_reps: d.target_reps,
+        rest_seconds: d.rest_seconds,
         position: i,
       })),
     );
@@ -142,7 +163,11 @@ function TrainPage() {
       </Button>
 
       <div className="mt-3 grid grid-cols-2 gap-3">
-        <Button variant="secondary" className="h-12 rounded-2xl" onClick={() => setBuilderOpen(true)}>
+        <Button
+          variant="secondary"
+          className="h-12 rounded-2xl"
+          onClick={() => setBuilderOpen(true)}
+        >
           <Plus className="size-4" />
           Crear rutina
         </Button>
@@ -243,11 +268,19 @@ function TrainPage() {
               ) : null}
             </div>
             <div className="grid grid-cols-2 gap-3">
-              <Button variant="secondary" className="h-12 rounded-2xl" onClick={() => setPickerOpen(true)}>
+              <Button
+                variant="secondary"
+                className="h-12 rounded-2xl"
+                onClick={() => setPickerOpen(true)}
+              >
                 <Plus className="size-4" />
                 Ejercicio
               </Button>
-              <Button className="h-12 rounded-2xl" disabled={draft.length === 0} onClick={saveRoutine}>
+              <Button
+                className="h-12 rounded-2xl"
+                disabled={draft.length === 0}
+                onClick={saveRoutine}
+              >
                 Guardar
               </Button>
             </div>

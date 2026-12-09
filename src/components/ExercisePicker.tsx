@@ -28,9 +28,7 @@ export function ExercisePicker({
     return (data ?? []).filter(
       (e) =>
         (!muscle || e.muscle === muscle) &&
-        (!q ||
-          e.name.toLowerCase().includes(q) ||
-          (e.equipment ?? "").toLowerCase().includes(q)),
+        (!q || e.name.toLowerCase().includes(q) || (e.equipment ?? "").toLowerCase().includes(q)),
     );
   }, [data, query, muscle]);
 

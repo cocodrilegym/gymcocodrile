@@ -24,7 +24,11 @@ export type Profile = {
 };
 
 export async function getProfile(userId: string) {
-  const { data, error } = await supabase.from("profiles").select("*").eq("id", userId).maybeSingle();
+  const { data, error } = await supabase
+    .from("profiles")
+    .select("*")
+    .eq("id", userId)
+    .maybeSingle();
   if (error) throw error;
   return data as Profile | null;
 }
@@ -134,9 +138,7 @@ export type PrResult = {
  */
 export async function finishWorkout(userId: string, session: LiveSession) {
   const completedSets = session.exercises.flatMap((ex) =>
-    ex.sets
-      .filter((s) => s.completed && s.reps > 0)
-      .map((s) => ({ ...s, exercise: ex })),
+    ex.sets.filter((s) => s.completed && s.reps > 0).map((s) => ({ ...s, exercise: ex })),
   );
 
   const volume = completedSets.reduce((t, s) => t + s.weight * s.reps, 0);

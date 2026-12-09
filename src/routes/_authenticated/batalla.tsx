@@ -15,7 +15,10 @@ export const Route = createFileRoute("/_authenticated/batalla")({
   head: () => ({
     meta: [
       { title: "Batalla — GYM BATTLE" },
-      { name: "description", content: "Compite 1v1 con tu gym bro: PRs, volumen y retos semanales." },
+      {
+        name: "description",
+        content: "Compite 1v1 con tu gym bro: PRs, volumen y retos semanales.",
+      },
       { property: "og:title", content: "Batalla — GYM BATTLE" },
       { property: "og:description", content: "Marcador 1v1 en tiempo real con tu gym bro." },
     ],

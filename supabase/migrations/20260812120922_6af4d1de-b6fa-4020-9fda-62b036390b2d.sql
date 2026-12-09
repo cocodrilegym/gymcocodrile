@@ -296,7 +296,7 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON public.notifications TO authenticated;
 GRANT ALL ON public.notifications TO service_role;
 ALTER TABLE public.notifications ENABLE ROW LEVEL SECURITY;
 CREATE POLICY "nt_select" ON public.notifications FOR SELECT TO authenticated USING (user_id = auth.uid());
-CREATE POLICY "nt_insert" ON public.notifications FOR INSERT TO authenticated WITH CHECK (true);
+CREATE POLICY "nt_insert" ON public.notifications FOR INSERT TO authenticated WITH CHECK (auth.uid() = user_id);
 CREATE POLICY "nt_update" ON public.notifications FOR UPDATE TO authenticated USING (user_id = auth.uid()) WITH CHECK (user_id = auth.uid());
 CREATE POLICY "nt_delete" ON public.notifications FOR DELETE TO authenticated USING (user_id = auth.uid());
 

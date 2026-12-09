@@ -118,7 +118,9 @@ export function isoDate(d: Date) {
 export function relativeDay(iso: string) {
   const d = new Date(iso);
   const today = new Date();
-  const diff = Math.floor((today.setHours(0, 0, 0, 0) - new Date(iso).setHours(0, 0, 0, 0)) / 86400000);
+  const diff = Math.floor(
+    (today.setHours(0, 0, 0, 0) - new Date(iso).setHours(0, 0, 0, 0)) / 86400000,
+  );
   if (diff === 0) return "Hoy";
   if (diff === 1) return "Ayer";
   if (diff < 7) return `Hace ${diff} días`;

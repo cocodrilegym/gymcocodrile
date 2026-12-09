@@ -64,7 +64,10 @@ function HomePage() {
 
   const profile = data?.profile;
   const level = levelFor(profile?.xp ?? 0);
-  const weekVolume = (data?.weekWorkouts ?? []).reduce((t, w) => t + Number(w.total_volume ?? 0), 0);
+  const weekVolume = (data?.weekWorkouts ?? []).reduce(
+    (t, w) => t + Number(w.total_volume ?? 0),
+    0,
+  );
   const last = data?.workouts?.[0];
   const lines = buildBattle((data?.records ?? []) as PrRow[], data?.broRecords ?? []);
   const score = battleScore(lines);
@@ -75,7 +78,11 @@ function HomePage() {
       <header className="animate-rise flex items-center justify-between py-5">
         <div>
           <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
-            {new Date().toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" })}
+            {new Date().toLocaleDateString("es-ES", {
+              weekday: "long",
+              day: "numeric",
+              month: "long",
+            })}
           </p>
           <h1 className="mt-1 font-display text-2xl font-bold">
             Hola, {profile?.display_name?.split(" ")[0] ?? "atleta"}
@@ -167,7 +174,9 @@ function HomePage() {
             <>
               <div className="flex items-center justify-between">
                 <div className="text-center">
-                  <p className="text-[0.6rem] font-bold uppercase tracking-widest text-primary">Tú</p>
+                  <p className="text-[0.6rem] font-bold uppercase tracking-widest text-primary">
+                    Tú
+                  </p>
                   <p className="numeric mt-1 text-5xl font-extrabold text-primary">{score.you}</p>
                 </div>
                 <Swords className="size-6 text-muted-foreground" />
@@ -242,7 +251,8 @@ function HomePage() {
               <div>
                 <p className="font-display font-bold">{last.name}</p>
                 <p className="text-xs text-muted-foreground">
-                  {relativeDay(last.started_at)} · {Math.round((last.duration_seconds ?? 0) / 60)} min
+                  {relativeDay(last.started_at)} · {Math.round((last.duration_seconds ?? 0) / 60)}{" "}
+                  min
                 </p>
               </div>
               <p className="numeric text-2xl font-bold text-accent">

@@ -21,9 +21,15 @@ export const Route = createFileRoute("/_authenticated/progreso")({
   head: () => ({
     meta: [
       { title: "Progreso — GYM BATTLE" },
-      { name: "description", content: "Gráficos de volumen, frecuencia y evolución de tus récords." },
+      {
+        name: "description",
+        content: "Gráficos de volumen, frecuencia y evolución de tus récords.",
+      },
       { property: "og:title", content: "Progreso — GYM BATTLE" },
-      { property: "og:description", content: "Volumen, frecuencia y récords a lo largo del tiempo." },
+      {
+        property: "og:description",
+        content: "Volumen, frecuencia y récords a lo largo del tiempo.",
+      },
     ],
   }),
   component: ProgressPage,
@@ -127,8 +133,16 @@ function ProgressPage() {
                     <stop offset="100%" stopColor="var(--color-primary)" stopOpacity={0} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border)" vertical={false} />
-                <XAxis dataKey="date" tick={{ fontSize: 10 }} stroke="var(--color-muted-foreground)" />
+                <CartesianGrid
+                  strokeDasharray="3 3"
+                  stroke="var(--color-border)"
+                  vertical={false}
+                />
+                <XAxis
+                  dataKey="date"
+                  tick={{ fontSize: 10 }}
+                  stroke="var(--color-muted-foreground)"
+                />
                 <YAxis tick={{ fontSize: 10 }} stroke="var(--color-muted-foreground)" width={38} />
                 <Tooltip
                   contentStyle={{
@@ -161,8 +175,16 @@ function ProgressPage() {
           <GlassCard className="p-3 pt-5">
             <ResponsiveContainer width="100%" height={180}>
               <LineChart data={strengthSeries}>
-                <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border)" vertical={false} />
-                <XAxis dataKey="date" tick={{ fontSize: 10 }} stroke="var(--color-muted-foreground)" />
+                <CartesianGrid
+                  strokeDasharray="3 3"
+                  stroke="var(--color-border)"
+                  vertical={false}
+                />
+                <XAxis
+                  dataKey="date"
+                  tick={{ fontSize: 10 }}
+                  stroke="var(--color-muted-foreground)"
+                />
                 <YAxis tick={{ fontSize: 10 }} stroke="var(--color-muted-foreground)" width={38} />
                 <Tooltip
                   contentStyle={{
@@ -172,7 +194,13 @@ function ProgressPage() {
                     fontSize: 12,
                   }}
                 />
-                <Line type="monotone" dataKey="kg" stroke="var(--color-accent)" strokeWidth={2.5} dot={false} />
+                <Line
+                  type="monotone"
+                  dataKey="kg"
+                  stroke="var(--color-accent)"
+                  strokeWidth={2.5}
+                  dot={false}
+                />
               </LineChart>
             </ResponsiveContainer>
           </GlassCard>
@@ -213,7 +241,9 @@ function ProgressPage() {
                   {relativeDay(w.started_at)} · {Math.round((w.duration_seconds ?? 0) / 60)} min
                 </p>
               </div>
-              <p className="numeric font-bold text-accent">{fmtVolume(Number(w.total_volume ?? 0))}</p>
+              <p className="numeric font-bold text-accent">
+                {fmtVolume(Number(w.total_volume ?? 0))}
+              </p>
             </GlassCard>
           ))}
         </div>

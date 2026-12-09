@@ -71,14 +71,17 @@ function SessionPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [session?.exercises.length]);
 
-  const elapsed = session ? Math.max(0, Math.floor((now - new Date(session.started_at).getTime()) / 1000)) : 0;
+  const elapsed = session
+    ? Math.max(0, Math.floor((now - new Date(session.started_at).getTime()) / 1000))
+    : 0;
   const restLeft = rest ? Math.max(0, Math.ceil((rest.endsAt - now) / 1000)) : 0;
 
   useEffect(() => {
     if (rest && restLeft === 0) {
       setRest(null);
       toast("Descanso terminado", { description: "A por la siguiente serie." });
-      if (typeof navigator !== "undefined" && "vibrate" in navigator) navigator.vibrate?.([120, 60, 120]);
+      if (typeof navigator !== "undefined" && "vibrate" in navigator)
+        navigator.vibrate?.([120, 60, 120]);
     }
   }, [rest, restLeft]);
 
@@ -96,7 +99,18 @@ function SessionPage() {
     );
   }
 
-  function patchSet(exKey: string, setId: string, patch: Partial<{ weight: number; reps: number; rir: number | null; rpe: number | null; completed: boolean; to_failure: boolean }>) {
+  function patchSet(
+    exKey: string,
+    setId: string,
+    patch: Partial<{
+      weight: number;
+      reps: number;
+      rir: number | null;
+      rpe: number | null;
+      completed: boolean;
+      to_failure: boolean;
+    }>,
+  ) {
     update((s) => ({
       ...s,
       exercises: s.exercises.map((ex) =>
@@ -146,7 +160,12 @@ function SessionPage() {
       exercises: s.exercises.map((e) =>
         e.key !== ex.key
           ? e
-          : { ...e, sets: e.sets.filter((x) => x.id !== setId).map((x, i) => ({ ...x, set_index: i + 1 })) },
+          : {
+              ...e,
+              sets: e.sets
+                .filter((x) => x.id !== setId)
+                .map((x, i) => ({ ...x, set_index: i + 1 })),
+            },
       ),
     }));
   }
@@ -181,7 +200,8 @@ function SessionPage() {
   }
 
   function discard() {
-    if (!window.confirm("¿Descartar este entrenamiento? Se perderán las series registradas.")) return;
+    if (!window.confirm("¿Descartar este entrenamiento? Se perderán las series registradas."))
+      return;
     setSession(null);
     void navigate({ to: "/entrenar" });
   }
@@ -296,7 +316,9 @@ function SessionPage() {
                           value={s.rir ?? 2}
                           step={1}
                           max={6}
-                          onChange={(v) => patchSet(ex.key, s.id, { rir: Math.round(v), rpe: 10 - Math.round(v) })}
+                          onChange={(v) =>
+                            patchSet(ex.key, s.id, { rir: Math.round(v), rpe: 10 - Math.round(v) })
+                          }
                         />
                         <button
                           type="button"

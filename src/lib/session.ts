@@ -96,9 +96,7 @@ export function makeSet(index: number, previous?: LiveSet): LiveSet {
 
 export function sessionVolume(session: LiveSession) {
   return session.exercises.reduce(
-    (total, ex) =>
-      total +
-      ex.sets.reduce((t, s) => (s.completed ? t + s.weight * s.reps : t), 0),
+    (total, ex) => total + ex.sets.reduce((t, s) => (s.completed ? t + s.weight * s.reps : t), 0),
     0,
   );
 }

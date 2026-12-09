@@ -15,7 +15,8 @@ export type BattleLine = {
 /** Head-to-head comparison per exercise using estimated 1RM. */
 export function buildBattle(mine: PrRow[], theirs: PrRow[]): BattleLine[] {
   const names = new Set([...mine, ...theirs].map((r) => r.exercise_name));
-  const byName = (rows: PrRow[], name: string) => rows.find((r) => r.exercise_name === name) ?? null;
+  const byName = (rows: PrRow[], name: string) =>
+    rows.find((r) => r.exercise_name === name) ?? null;
 
   return [...names]
     .map((exercise) => {

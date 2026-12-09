@@ -8,6 +8,7 @@ import { Chip, GlassCard, SectionTitle, StatTile } from "@/components/glass";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { getProfile } from "@/lib/data";
+import { profileFormSchema } from "@/lib/validations";
 import { EQUIPMENT, EXPERIENCE, GOALS, levelFor } from "@/lib/gym";
 
 export const Route = createFileRoute("/_authenticated/perfil")({
@@ -57,26 +58,33 @@ function ProfilePage() {
   const level = levelFor(data?.xp ?? 0);
 
   async function save() {
+    const parsed = profileFormSchema.safeParse(form);
+    if (!parsed.success) {
+      toast.error("Revisa los datos del perfil");
+      return;
+    }
     const { data: auth } = await supabase.auth.getUser();
+    if (!auth?.user) return;
+    const values = parsed.data;
     const { error } = await supabase
       .from("profiles")
       .update({
-        display_name: form.display_name,
-        weight_kg: form.weight_kg ? Number(form.weight_kg) : null,
-        height_cm: form.height_cm ? Number(form.height_cm) : null,
-        goal: form.goal,
-        experience: form.experience,
-        equipment: form.equipment,
+        display_name: values.display_name,
+        weight_kg: values.weight_kg,
+        height_cm: values.height_cm,
+        goal: values.goal,
+        experience: values.experience,
+        equipment: values.equipment,
       })
-      .eq("id", auth.user!.id);
+      .eq("id", auth.user.id);
     if (error) {
       toast.error("No se pudo guardar", { description: error.message });
       return;
     }
-    if (form.weight_kg) {
+    if (values.weight_kg != null) {
       await supabase.from("body_weight").insert({
-        user_id: auth.user!.id,
-        weight_kg: Number(form.weight_kg),
+        user_id: auth.user.id,
+        weight_kg: values.weight_kg,
       });
     }
     void qc.invalidateQueries();
@@ -98,7 +106,12 @@ function ProfilePage() {
       </header>
 
       <div className="grid grid-cols-2 gap-3">
-        <StatTile label="XP" value={data?.xp ?? 0} tone="primary" hint={level.nextName ? `${level.toNext} para ${level.nextName}` : "Máximo"} />
+        <StatTile
+          label="XP"
+          value={data?.xp ?? 0}
+          tone="primary"
+          hint={level.nextName ? `${level.toNext} para ${level.nextName}` : "Máximo"}
+        />
         <StatTile label="Racha" value={data?.streak_days ?? 0} unit="días" tone="accent" />
       </div>
 
@@ -145,7 +158,11 @@ function ProfilePage() {
         <SectionTitle>Experiencia</SectionTitle>
         <div className="flex flex-wrap gap-2">
           {EXPERIENCE.map((x) => (
-            <Chip key={x} active={form.experience === x} onClick={() => setForm({ ...form, experience: x })}>
+            <Chip
+              key={x}
+              active={form.experience === x}
+              onClick={() => setForm({ ...form, experience: x })}
+            >
               {x}
             </Chip>
           ))}
@@ -178,7 +195,11 @@ function ProfilePage() {
         Guardar cambios
       </Button>
 
-      <Button variant="ghost" className="mt-3 h-12 w-full rounded-2xl text-muted-foreground" onClick={signOut}>
+      <Button
+        variant="ghost"
+        className="mt-3 h-12 w-full rounded-2xl text-muted-foreground"
+        onClick={signOut}
+      >
         <LogOut className="size-4" />
         Cerrar sesión
       </Button>

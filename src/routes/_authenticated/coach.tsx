@@ -30,7 +30,16 @@ function CoachPage() {
   const [days, setDays] = useState(4);
   const [minutes, setMinutes] = useState(60);
   const [loading, setLoading] = useState(false);
-  const [result, setResult] = useState<{ name: string; summary: string; exercises: Array<{ exercise_name: string; target_sets: number; target_reps: string; reason: string }> } | null>(null);
+  const [result, setResult] = useState<{
+    name: string;
+    summary: string;
+    exercises: Array<{
+      exercise_name: string;
+      target_sets: number;
+      target_reps: string;
+      reason: string;
+    }>;
+  } | null>(null);
 
   async function generate() {
     setLoading(true);
@@ -119,7 +128,10 @@ function CoachPage() {
               </GlassCard>
             ))}
           </div>
-          <Button className="mt-4 h-12 w-full rounded-2xl" onClick={() => navigate({ to: "/entrenar" })}>
+          <Button
+            className="mt-4 h-12 w-full rounded-2xl"
+            onClick={() => navigate({ to: "/entrenar" })}
+          >
             Ver en mis rutinas
           </Button>
         </section>
