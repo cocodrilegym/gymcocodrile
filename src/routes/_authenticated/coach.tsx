@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { Chip, GlassCard, SectionTitle } from "@/components/glass";
 import { Button } from "@/components/ui/button";
 import { generateRoutine } from "@/lib/coach.functions";
+import { generateLocalRoutine } from "@/lib/coach-local";
 
 export const Route = createFileRoute("/_authenticated/coach")({
   head: () => ({
@@ -44,7 +45,25 @@ function CoachPage() {
   async function generate() {
     setLoading(true);
     try {
-      const routine = await run({ data: { focus, days, minutes } });
+      let routine: {
+        name: string;
+        summary: string;
+        exercises: Array<{
+          exercise_name: string;
+          target_sets: number;
+          target_reps: string;
+          reason: string;
+        }>;
+      };
+      try {
+        routine = await run({ data: { focus, days, minutes } });
+      } catch {
+        // Sin servidor (hosting estático) u offline: generador local.
+        routine = await generateLocalRoutine({ focus, days, minutes });
+        toast.info("Rutina creada en modo local", {
+          description: "Se ha diseñado con tu catálogo de ejercicios y tus datos.",
+        });
+      }
       setResult(routine);
       void qc.invalidateQueries({ queryKey: ["routines"] });
       toast.success("Rutina creada", { description: routine.name });

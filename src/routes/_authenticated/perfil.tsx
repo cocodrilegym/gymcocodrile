@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { LogOut } from "lucide-react";
+import { LogOut, Download } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { Chip, GlassCard, SectionTitle, StatTile } from "@/components/glass";
@@ -10,6 +10,7 @@ import { Input } from "@/components/ui/input";
 import { getProfile } from "@/lib/data";
 import { profileFormSchema } from "@/lib/validations";
 import { EQUIPMENT, EXPERIENCE, GOALS, levelFor } from "@/lib/gym";
+import { promptInstall } from "@/lib/pwa";
 
 export const Route = createFileRoute("/_authenticated/perfil")({
   head: () => ({
@@ -94,6 +95,16 @@ function ProfilePage() {
   async function signOut() {
     await supabase.auth.signOut();
     void navigate({ to: "/auth" });
+  }
+
+  async function install() {
+    const accepted = await promptInstall();
+    if (accepted) toast.success("App instalada");
+    else
+      toast.info("Instálala desde el menú del navegador", {
+        description:
+          "En Chrome: menú ⋮ → Añadir a pantalla de inicio. En iPhone: Compartir → Añadir a inicio.",
+      });
   }
 
   return (
@@ -189,6 +200,22 @@ function ProfilePage() {
             </Chip>
           ))}
         </div>
+      </section>
+
+      <section className="mt-6">
+        <SectionTitle>App</SectionTitle>
+        <GlassCard className="flex items-center justify-between gap-3 p-4">
+          <div>
+            <p className="text-sm font-semibold">Instalar GYM BATTLE</p>
+            <p className="text-xs text-muted-foreground">
+              Acceso directo en tu móvil y funciona sin conexión.
+            </p>
+          </div>
+          <Button size="sm" variant="outline" onClick={install}>
+            <Download className="size-4" />
+            Instalar
+          </Button>
+        </GlassCard>
       </section>
 
       <Button className="mt-6 h-13 w-full rounded-3xl py-4 text-base font-bold" onClick={save}>

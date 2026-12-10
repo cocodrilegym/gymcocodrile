@@ -11,6 +11,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sh
 import { finishWorkout, getLastPerformance } from "@/lib/data";
 import { fmtDuration, fmtVolume } from "@/lib/gym";
 import { newId } from "@/lib/offline";
+import { haptic, keepScreenAwake, shareContent } from "@/lib/platform";
 import { makeSet, sessionVolume, useLiveSession, type LiveExercise } from "@/lib/session";
 
 export const Route = createFileRoute("/_authenticated/sesion")({
@@ -44,6 +45,13 @@ function SessionPage() {
   useEffect(() => {
     if (session && open === null && session.exercises[0]) setOpen(session.exercises[0].key);
   }, [session, open]);
+
+  // La pantalla no se apaga mientras hay una sesión activa.
+  useEffect(() => {
+    if (!session) return;
+    return keepScreenAwake();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [session?.started_at]);
 
   useEffect(() => {
     if (!session) return;
@@ -139,7 +147,7 @@ function SessionPage() {
     patchSet(ex.key, setId, { completed: next });
     if (next) {
       setRest({ endsAt: Date.now() + ex.rest_seconds * 1000, total: ex.rest_seconds });
-      if (typeof navigator !== "undefined" && "vibrate" in navigator) navigator.vibrate?.(30);
+      void haptic("medium");
     }
   }
 
@@ -192,6 +200,13 @@ function SessionPage() {
           (result.xp > 0 ? ` · +${result.xp} XP` : " · se sincronizará al volver la conexión"),
       });
       void navigate({ to: "/inicio" });
+      void shareContent({
+        title: "GYM BATTLE",
+        text:
+          `He entrenado ${session!.name}: ${fmtVolume(result.volume)} de volumen` +
+          (result.prs.length > 0 ? ` y ${result.prs.length} PR nuevo(s)` : "") +
+          ". ¿Me alcanzas?",
+      });
     } catch (e) {
       toast.error("No se pudo guardar", { description: (e as Error).message });
     } finally {
