@@ -69,7 +69,7 @@ function AuthPage() {
           email,
           password,
           options: {
-            emailRedirectTo: `${window.location.origin}/inicio`,
+            emailRedirectTo: `${window.location.origin}${import.meta.env.BASE_URL}`,
             data: { display_name: name || email.split("@")[0] },
           },
         });
@@ -95,15 +95,25 @@ function AuthPage() {
   }
 
   async function google() {
-    const result = await lovable.auth.signInWithOAuth("google", {
-      redirect_uri: window.location.origin,
-    });
-    if (result.error) {
-      toast.error("No se ha podido iniciar sesión con Google");
-      return;
+    const redirectTo = `${window.location.origin}${import.meta.env.BASE_URL}`;
+    try {
+      const result = await lovable.auth.signInWithOAuth("google", { redirect_uri: redirectTo });
+      if (!result.error) {
+        if (result.redirected) return;
+        void navigate({ to: "/inicio" });
+        return;
+      }
+    } catch {
+      /* sin acceso al broker: se intenta el proveedor nativo de Supabase */
     }
-    if (result.redirected) return;
-    void navigate({ to: "/inicio" });
+
+    // Respaldo: OAuth directo de Supabase (funciona en cualquier dominio
+    // siempre que Google esté habilitado en Authentication → Providers).
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: { redirectTo },
+    });
+    if (error) toast.error("Google no está configurado en este proyecto");
   }
 
   return (
