@@ -240,7 +240,14 @@ function HomePage() {
             value={weightData ? `${Number(weightData.weight_kg)} kg` : "—"}
             unit=""
             tone="primary"
-            hint={weightData?.measured_on ? new Date(weightData?.measured_on).toLocaleDateString("es-ES", { day: "numeric", month: "short" }) : "Sin registros"}
+            hint={
+              weightData?.measured_on
+                ? new Date(weightData?.measured_on).toLocaleDateString("es-ES", {
+                    day: "numeric",
+                    month: "short",
+                  })
+                : "Sin registros"
+            }
           />
           <StatTile label="XP total" value={profile?.xp ?? 0} tone="primary" hint={level.name} />
         </div>

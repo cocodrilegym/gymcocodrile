@@ -6,6 +6,10 @@ on:
   pull_request:
     branches: [main, develop]
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   ci:
     runs-on: ubuntu-latest
@@ -57,8 +61,29 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
-      - name: Build
+      # GitHub Pages only serves static files, so the deploy build runs the app
+      # in SPA mode under the /<repo>/ base path. The Supabase values below are
+      # the public (publishable) client keys, not secrets.
+      - name: Build static SPA
+        env:
+          BUILD_STATIC_SPA: "1"
+          APP_BASE_PATH: "/gymcocodrile/"
+          VITE_SUPABASE_PROJECT_ID: "opflahigywqmbxomvkwa"
+          VITE_SUPABASE_URL: "https://opflahigywqmbxomvkwa.supabase.co"
+          VITE_SUPABASE_PUBLISHABLE_KEY: "sb_publishable_fBcJCQLhyNPZZHo7SmZfuw_XsseU3hA"
         run: bun run build
+
+      - name: Prepare static site
+        run: |
+          cd .output/public
+          if [ ! -f _shell.html ]; then
+            echo "::error::SPA shell (_shell.html) not generated — check the build output."
+            exit 1
+          fi
+          mv _shell.html index.html
+          cp index.html 404.html
+          touch .nojekyll
+          ls -la
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4

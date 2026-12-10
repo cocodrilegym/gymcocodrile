@@ -4,7 +4,7 @@ import { Dumbbell, Home, Swords, TrendingUp, User, Flame, Scale } from "lucide-r
 const TABS = [
   { to: "/inicio", label: "Inicio", icon: Home },
   { to: "/entrenar", label: "Entrenar", icon: Dumbbell },
-  { to: "/nutricion", label: "Nutrición", icon: Flame },
+  { to: "/nutricion", label: "Nutri", icon: Flame },
   { to: "/fisico", label: "Físico", icon: Scale },
   { to: "/batalla", label: "Batalla", icon: Swords },
   { to: "/progreso", label: "Progreso", icon: TrendingUp },
@@ -35,7 +35,7 @@ export function TabBar() {
                   }`}
                   strokeWidth={2.2}
                 />
-                <span className="relative text-[0.6rem] font-semibold uppercase tracking-wider">
+                <span className="relative max-w-full truncate text-[0.55rem] font-semibold uppercase tracking-wide">
                   {label}
                 </span>
               </>

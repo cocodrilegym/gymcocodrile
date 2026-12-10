@@ -6,10 +6,20 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+// GitHub Pages serves the app from https://<user>.github.io/<repo>/ and only
+// serves static files, so the deploy build runs in SPA mode with a base path.
+// Local dev and Lovable keep the default SSR behaviour.
+const base = process.env["APP_BASE_PATH"] || "/";
+const staticSpa = process.env["BUILD_STATIC_SPA"] === "1";
+
 export default defineConfig({
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
+    ...(staticSpa ? { spa: { enabled: true } } : {}),
+  },
+  vite: {
+    base,
   },
 });

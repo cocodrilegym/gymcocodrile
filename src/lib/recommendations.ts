@@ -145,7 +145,7 @@ export function buildRecommendations({
 }
 
 /** Objetivo del usuario según su perfil. */
-export function goalFromProfile(goalText: string | null): Goal | null {
+export function goalFromProfile(goalText: string | null | undefined): Goal | null {
   if (!goalText) return null;
   const g = goalText.toLowerCase();
   if (g.includes("ganar") || g.includes("músculo") || g.includes("fuerza")) return "volumen";
